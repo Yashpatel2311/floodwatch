@@ -20,3 +20,13 @@ def test_missing_level_becomes_none():
 
     assert second["level_m"] is None
     assert second["flow_cms"] == 5.6
+
+
+def test_empty_file_returns_no_readings():
+    assert parse_csv("") == []
+
+
+def test_blank_lines_are_skipped():
+    text = SAMPLE.read_text() + "\n\n"
+
+    assert len(parse_csv(text)) == 2
