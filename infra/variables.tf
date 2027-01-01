@@ -9,3 +9,9 @@ variable "project" {
   type        = string
   default     = "floodwatch"
 }
+
+variable "feed_url" {
+  description = "Water level file to download"
+  type        = string
+  default     = "https://dd.weather.gc.ca/today/hydrometric/csv/NS/hourly/NS_hourly_hydrometric.csv"
+}
